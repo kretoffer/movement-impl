@@ -38,10 +38,12 @@ public class MainTeleOp extends LinearOpMode {
         actions.setup();
 
         while (opModeIsActive()) {
+            actions.update();
             if (gamepad1.crossWasPressed()) {
                 actions.switchFieldCentricMovementMode();
             }
             telemetry.addData("Movement mode: ", actions.getFieldCentricMovementMode() ? "Field centric" : "Robot centric");
+            actions.log(telemetry);
             telemetry.update();
             manualMove();
         }

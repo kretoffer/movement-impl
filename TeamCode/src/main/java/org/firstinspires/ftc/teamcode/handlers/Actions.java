@@ -2,13 +2,15 @@ package org.firstinspires.ftc.teamcode.handlers;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.module.IMUController;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.module.Movement;
+import org.firstinspires.ftc.teamcode.module.PinpointController;
 import org.firstinspires.ftc.teamcode.types.MovementParams;
 
 public class Actions {
     private final Movement movement;
-    private final IMUController imu;
+    private final PinpointController pinpoint;
     private boolean fieldCentricMovementMode = false;
 
     public boolean getFieldCentricMovementMode() {
@@ -27,17 +29,20 @@ public class Actions {
                 "leftBottomMotor",
                 "rightBottomMotor"
         );
-        imu = new IMUController(hMap);
+        pinpoint = new PinpointController(hMap);
     }
 
     public void setup() {
-        imu.setup();
+        pinpoint.setup();
+    }
+
+    public void update() {
+        pinpoint.update();
     }
 
     public void moveByParams(MovementParams params) {
         if (fieldCentricMovementMode) {
-            imu.update();
-            params.getMoveVector().rotate(imu.getHeading());
+            params.getMoveVector().rotate(pinpoint.getPose().getHeading(AngleUnit.RADIANS));
         }
         movement.moveByParams(params);
     }
@@ -48,6 +53,10 @@ public class Actions {
 
     public void brake() {
         movement.brake();
+    }
+
+    public void log(Telemetry telemetry) {
+        pinpoint.log(telemetry);
     }
 
 }
