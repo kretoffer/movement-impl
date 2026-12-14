@@ -1,16 +1,22 @@
 package org.firstinspires.ftc.teamcode.module;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 public class IMUController {
+
+    @Config
+    public static class IMUConfig {
+        public static RevHubOrientationOnRobot.LogoFacingDirection
+                logoFacingDirection = RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
+        public static RevHubOrientationOnRobot.UsbFacingDirection
+                usbFacingDirection = RevHubOrientationOnRobot.UsbFacingDirection.UP;
+    }
     private final IMU imu;
     private double heading;
 
@@ -18,8 +24,8 @@ public class IMUController {
         imu = hMap.get(IMU.class, "imu");
 
         imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
-                RevHubOrientationOnRobot.UsbFacingDirection.UP
+                IMUConfig.logoFacingDirection,
+                IMUConfig.usbFacingDirection
         )));
     }
 
